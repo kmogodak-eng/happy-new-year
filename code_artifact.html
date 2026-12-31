@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>مفاجأة رأس السنة 2027 - قلب حمودي ♥️</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo & Tajawal -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            background: radial-gradient(circle at top, #1b0b2e 0%, #0b061a 48%, #04020a 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Background & Fireworks Canvases */
+        #bg-canvas, #fireworks-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        #bg-canvas { z-index: 1; }
+        #fireworks-canvas { z-index: 2; }
+
+        /* Subtle Flash Overlay */
+        #flash-overlay {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 3;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.35) 0%, rgba(251, 191, 36, 0.14) 55%, transparent 100%);
+            opacity: 0;
+            transition: opacity 0.12s ease-out;
+        }
+
+        /* Glassmorphism Cards */
+        .glass-login {
+            background: rgba(20, 12, 42, 0.68);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(244, 114, 182, 0.32);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 35px rgba(236, 72, 153, 0.18);
+        }
+
+        .glass-message {
+            background: rgba(16, 10, 34, 0.72);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(251, 191, 36, 0.28);
+            animation: neonBorder 4.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes neonBorder {
+            0% { box-shadow: 0 20px 55px rgba(0, 0, 0, 0.75), 0 0 22px rgba(244, 114, 182, 0.24); }
+            50% { box-shadow: 0 20px 55px rgba(0, 0, 0, 0.75), 0 0 36px rgba(251, 191, 36, 0.32); }
+            100% { box-shadow: 0 20px 55px rgba(0, 0, 0, 0.75), 0 0 28px rgba(56, 189, 248, 0.26); }
+        }
+
+        /* Glowing Title */
+        .glow-title {
+            text-shadow: 0 0 18px rgba(251, 191, 36, 0.65), 0 0 36px rgba(244, 63, 94, 0.45);
+            animation: titlePulse 2.8s ease-in-out infinite alternate;
+        }
+        @keyframes titlePulse {
+            0% { transform: scale(1); text-shadow: 0 0 14px rgba(251, 191, 36, 0.55), 0 0 28px rgba(244, 63, 94, 0.35); }
+            100% { transform: scale(1.025); text-shadow: 0 0 26px rgba(251, 191, 36, 0.88), 0 0 48px rgba(236, 72, 153, 0.6); }
+        }
+
+        /* Shake Animation */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-8px); }
+            40% { transform: translateX(8px); }
+            60% { transform: translateX(-6px); }
+            80% { transform: translateX(6px); }
+        }
+        .animate-shake {
+            animation: shake 0.42s ease-in-out;
+        }
+
+        /* Soft Screen Shake on Big Bursts */
+        @keyframes microShake {
+            0%, 100% { transform: translate(0, 0); }
+            25% { transform: translate(-3px, 2px); }
+            50% { transform: translate(3px, -2px); }
+            75% { transform: translate(-2px, -1px); }
+        }
+        .screen-shake {
+            animation: microShake 0.24s ease-out;
+        }
+
+        /* Message Line Smooth Reveal */
+        .msg-line {
+            opacity: 0;
+            transform: translateY(16px);
+            transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+        }
+        .msg-line.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Button Shine Effect */
+        .btn-shine {
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-shine::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -80%;
+            width: 50%;
+            height: 200%;
+            background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transform: rotate(25deg);
+            animation: shineSweep 3.2s infinite;
+        }
+        @keyframes shineSweep {
+            0% { left: -80%; }
+            30%, 100% { left: 140%; }
+        }
+
+        /* Floating Burst Hearts */
+        .burst-heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 60;
+            animation: floatUp var(--dur, 2.2s) ease-out forwards;
+        }
+        @keyframes floatUp {
+            0% { opacity: 1; transform: translate(0, 0) scale(0.7) rotate(0deg); }
+            100% { opacity: 0; transform: translate(var(--tx, 0px), var(--ty, -320px)) scale(1.35) rotate(var(--rot, 25deg)); }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #090416; }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(to bottom, #ec4899, #f59e0b); border-radius: 999px; }
+    </style>
+</head>
+<body class="selection:bg-pink-500 selection:text-white">
+
+    <!-- Starry Animated Background -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- High-Impact Fireworks & Confetti Canvas -->
+    <canvas id="fireworks-canvas"></canvas>
+
+    <!-- Flash Glow Overlay -->
+    <div id="flash-overlay"></div>
+
+    <!-- ================= SCREEN 1: LOGIN SCREEN ================= -->
+    <main id="login-screen" class="relative z-10 min-h-screen w-full flex items-center justify-center p-4 sm:p-6 transition-all duration-700">
+        <div id="login-card" class="glass-login w-full max-w-md rounded-3xl p-7 sm:p-9 text-center">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-br from-pink-500/30 to-amber-400/20 border border-pink-400/40 mb-4 shadow-lg">
+                <span class="text-3xl animate-pulse">♥️</span>
+            </div>
+
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-pink-200 to-rose-300 mb-2">
+                مفاجأة رأس السنة ليكي ♥️
+            </h1>
+            <p class="text-sm sm:text-base text-pink-100/80 mb-7 font-medium">
+                سجلي الدخول عشان تشوفي رسالتك
+            </p>
+
+            <form id="login-form" class="space-y-4 text-right" novalidate>
+                <div>
+                    <label for="username" class="block text-sm font-bold text-pink-200 mb-1.5 mr-1">اسم المستخدم</label>
+                    <input
+                        id="username"
+                        type="text"
+                        autocomplete="off"
+                        placeholder="اكتبي الاسم السري..."
+                        class="w-full rounded-2xl bg-white/10 border border-pink-300/30 px-4 py-3.5 text-white placeholder-pink-200/45 focus:outline-none focus:ring-2 focus:ring-pink-400 focus:border-transparent transition-all text-base"
+                    />
+                </div>
+
+                <div>
+                    <label for="password" class="block text-sm font-bold text-pink-200 mb-1.5 mr-1">كلمة السر</label>
+                    <div class="relative">
+                        <input
+                            id="password"
+                            type="password"
+                            inputmode="numeric"
+                            autocomplete="off"
+                            placeholder="اكتبي الرقم السري..."
+                            class="w-full rounded-2xl bg-white/10 border border-pink-300/30 pl-12 pr-4 py-3.5 text-white placeholder-pink-200/45 focus:outline-none focus:ring-2 focus:ring-pink-400 focus:border-transparent transition-all text-base"
+                        />
+                        <button
+                            id="toggle-password"
+                            type="button"
+                            aria-label="إظهار أو إخفاء كلمة السر"
+                            class="absolute left-3 top-1/2 -translate-y-1/2 p-1.5 text-pink-200/80 hover:text-amber-200 transition-colors cursor-pointer"
+                        >
+                            <!-- Eye Icon -->
+                            <svg id="eye-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                            </svg>
+                            <svg id="eye-closed" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Friendly Error Box -->
+                <div id="error-box" class="hidden rounded-2xl bg-rose-500/20 border border-rose-400/50 px-4 py-3 text-sm text-rose-100 text-center font-semibold">
+                    يا قمر الاسم أو كلمة السر مش صح.. جربي تاني يا قلب حمودي 🥺♥️
+                </div>
+
+                <button
+                    type="submit"
+                    class="btn-shine w-full mt-2 rounded-2xl bg-gradient-to-r from-pink-500 via-rose-500 to-amber-500 hover:from-pink-400 hover:to-amber-400 py-3.5 text-lg font-extrabold text-white shadow-xl shadow-pink-500/35 active:scale-[0.98] transition-all cursor-pointer"
+                >
+                    دخول للمفاجأة ✨
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <!-- ================= SCREEN 2: CELEBRATION SCREEN ================= -->
+    <section id="celebration-screen" class="hidden opacity-0 relative z-10 min-h-screen w-full transition-opacity duration-1000 pb-20">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12">
+
+            <!-- Header -->
+            <header class="text-center mb-7">
+                <div class="inline-flex items-center gap-2 rounded-full bg-white/10 border border-amber-300/40 px-4 py-1.5 text-xs sm:text-sm font-bold text-amber-200 backdrop-blur-md mb-4">
+                    <span>✨ احتفال خاص لقلب حمودي ✨</span>
+                </div>
+
+                <h1 class="glow-title text-3xl sm:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-rose-200 to-pink-300 leading-tight mb-3" dir="ltr">
+                    Happy New Year 2027 🎆
+                </h1>
+                <p class="text-xl sm:text-2xl font-extrabold text-pink-100 drop-shadow">
+                    كل سنة وانتي طيبه يا قلب حمودي ♥️
+                </p>
+                <p class="mt-2 text-xs sm:text-sm text-amber-200/85 font-medium">
+                    (اضغطي في أي مكان في الشاشة عشان تطلعي 3 انفجارات عملاقة فوراً! 💥✨)
+                </p>
+            </header>
+
+            <!-- Interactive Control Bar -->
+            <div class="sticky top-3 z-30 mb-7 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 bg-[#100824]/75 backdrop-blur-lg border border-white/15 rounded-3xl p-2.5 shadow-2xl">
+                <button
+                    id="btn-grand-finale"
+                    type="button"
+                    class="btn-shine inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-amber-500 via-orange-500 to-rose-600 hover:from-amber-400 hover:to-rose-500 px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-black text-white shadow-lg shadow-orange-500/35 active:scale-95 transition-all cursor-pointer"
+                >
+                    <span>أشعل المفرقعات! (عرض كبير) 🎇</span>
+                </button>
+
+                <button
+                    id="btn-salvo"
+                    type="button"
+                    class="inline-flex items-center gap-1.5 rounded-2xl bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-400 hover:to-purple-500 px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-lg shadow-pink-500/30 active:scale-95 transition-all cursor-pointer"
+                >
+                    <span>إطلاق ألعاب نارية 🚀</span>
+                </button>
+
+                <button
+                    id="btn-sound-toggle"
+                    type="button"
+                    class="inline-flex items-center gap-1.5 rounded-2xl bg-white/10 hover:bg-white/20 border border-pink-300/35 px-4 py-2.5 text-xs sm:text-sm font-bold text-pink-100 active:scale-95 transition-all cursor-pointer"
+                >
+                    <span id="sound-icon">🔊</span>
+                    <span id="sound-text">كتم الصوت</span>
+                </button>
+            </div>
+
+            <!-- Main Glassmorphism Message Card -->
+            <article class="glass-message rounded-3xl p-6 sm:p-10 text-center space-y-4 sm:space-y-5 leading-loose text-base sm:text-lg md:text-xl font-semibold text-pink-50">
+                <p class="msg-line text-amber-200 font-bold text-xl sm:text-2xl">كل سنه وانتي طيبه ي حبيبتي ♥️🫶🏻</p>
+                <p class="msg-line">كل سنه وانتي دائما معايا ظهري وسندي 🥹🫂</p>
+                <p class="msg-line">كل سنه وانتي دائما معايا بقابلك واشوفك ♥️</p>
+                <p class="msg-line">كل سنه وانتي اقرب حد ليا واكتر حد بيفهمني في الدنيا دي 🥹</p>
+                <p class="msg-line">تعرفي كان نفسي نقابل اوي بس ان شاء الله قريب هاجي واشوفك علشان وحشتيني اوي 🥹♥️</p>
+                <p class="msg-line">عارف ان ممكن في بينا مشاكل وان علاقتنا مرت بظروف وأوقات صعبه انا اسف اني كنت ممكن اقولك مش غلطان وكان ده من وجهه نظري بس انا اللي بكون دائما غلطان في حقك فمتزعليش مني انا بجد كتير بحبك 🥹❤️</p>
+                <p class="msg-line">انتي مش متخيله قد اي انا بموت فيكي وقد اي انا بكون مبسوط لما بكون معاكي عارف انك مش اول واحده في حياتي بس انتي فيكي حاجه جميله خالص 🥹🥹♥️</p>
+                <p class="msg-line">انتي الوحيده اللي حكيت معاها عن كل اللي جوايا وعن اهلي وكل أسراري ♥️♥️</p>
+                <p class="msg-line">انتي الوحيده اللي اتكلمت معاها في الجواز وخليتي دائما الموضوع ده بالنسبه ليا اولويه بفكر فيها دائما معاكي 🥹🫂</p>
+                <p class="msg-line">انا عارف ان الكلام الحلو ملوش معاد بس انا بجد عارف اني مقصر وبغلط كتير بس حسيت أن مع نهايه السنه وبدايه السنه الجديده أن شاء الله نبدا صفحه جديده ونحقق فيها كل احلامنا 🥹🥹♥️</p>
+                <p class="msg-line text-rose-300 font-extrabold text-xl sm:text-2xl">بحبك اوي ي كتكوتي ♥️♥️</p>
+                <p class="msg-line text-pink-200 font-bold">مليش غيرك بجد 🥹🥹</p>
+                <p class="msg-line text-amber-200 font-extrabold text-lg sm:text-xl pt-2" dir="ltr">Happy new year with you 🎊 ♥️</p>
+                <p class="msg-line text-pink-200 font-bold text-base sm:text-lg" dir="ltr">I miss you so much and I hope we meet again 🫀✨</p>
+
+                <!-- Bottom Signature & Love Action Button -->
+                <div class="pt-6 border-t border-white/15 mt-6">
+                    <button
+                        id="btn-love-hamoudi"
+                        type="button"
+                        class="btn-shine inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-rose-500 via-pink-500 to-amber-500 hover:from-rose-400 hover:to-amber-400 px-8 sm:px-10 py-4 text-lg sm:text-xl font-black text-white shadow-2xl shadow-rose-500/45 active:scale-95 transition-all cursor-pointer"
+                    >
+                        <span>بحبك يا حمودي ❤️</span>
+                    </button>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Sweet Love Toast Modal -->
+    <div
+        id="love-toast"
+        class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md rounded-3xl bg-gradient-to-r from-[#240b36]/95 via-[#3b0d3c]/95 to-[#1f0a2b]/95 border border-pink-400/60 px-6 py-4 text-center shadow-2xl shadow-pink-500/40 backdrop-blur-xl transition-all duration-500 opacity-0 translate-y-10 pointer-events-none"
+    >
+        <p class="text-base sm:text-lg font-extrabold text-amber-100 leading-relaxed">
+            وأنا بموت فيكي يا قلب حمودي! سنة سعيدة علينا مع بعض دايماً ♥️🥹
+        </p>
+    </div>
+
+    <!-- ================= MAIN JAVASCRIPT ================= -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            /* =========================================================
+             * 1. SAFE WEB AUDIO API SYNTHESIZER
+             * ========================================================= */
+            let audioCtx = null;
+            let soundEnabled = true;
+            const soundIcon = document.getElementById('sound-icon');
+            const soundText = document.getElementById('sound-text');
+
+            function unlockAudio() {
+                try {
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    if (!AudioContextClass) return;
+                    if (!audioCtx) audioCtx = new AudioContextClass();
+                    if (audioCtx.state === 'suspended') {
+                        audioCtx.resume().catch(() => {});
+                    }
+                } catch (err) {
+                    // Fail silently if audio is restricted
+                }
+            }
+
+            function playWhoosh() {
+                if (!soundEnabled || !audioCtx || audioCtx.state !== 'running') return;
+                try {
+                    const now = audioCtx.currentTime;
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(160, now);
+                    osc.frequency.exponentialRampToValueAtTime(420, now + 0.28);
+                    gain.gain.setValueAtTime(0.015, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.31);
+                } catch (e) {}
+            }
+
+            function playBoom(power = 1) {
+                if (!soundEnabled || !audioCtx || audioCtx.state !== 'running') return;
+                try {
+                    const now = audioCtx.currentTime;
+                    const duration = 0.38;
+                    const bufferSize = Math.floor(audioCtx.sampleRate * duration);
+                    const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+                    const data = buffer.getChannelData(0);
+                    for (let i = 0; i < bufferSize; i++) {
+                        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (audioCtx.sampleRate * 0.12));
+                    }
+                    const noise = audioCtx.createBufferSource();
+                    noise.buffer = buffer;
+
+                    const filter = audioCtx.createBiquadFilter();
+                    filter.type = 'lowpass';
+                    filter.frequency.setValueAtTime(1000 * power, now);
+                    filter.frequency.exponentialRampToValueAtTime(110, now + duration);
+
+                    const gain = audioCtx.createGain();
+                    gain.gain.setValueAtTime(Math.min(0.18, 0.1 * power), now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+                    noise.connect(filter);
+                    filter.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    noise.start(now);
+                } catch (e) {}
+            }
+
+            /* =========================================================
+             * 2. CANVAS SETUP WITH HIGH-DPI RESIZE
+             * ========================================================= */
+            const bgCanvas = document.getElementById('bg-canvas');
+            const bgCtx = bgCanvas.getContext('2d');
+            const fwCanvas = document.getElementById('fireworks-canvas');
+            const fwCtx = fwCanvas.getContext('2d');
+            const flashOverlay = document.getElementById('flash-overlay');
+
+            let viewW = window.innerWidth;
+            let viewH = window.innerHeight;
+
+            function resizeCanvases() {
+                viewW = window.innerWidth;
+                viewH = window.innerHeight;
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+                bgCanvas.width = Math.floor(viewW * dpr);
+                bgCanvas.height = Math.floor(viewH * dpr);
+                bgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+                fwCanvas.width = Math.floor(viewW * dpr);
+                fwCanvas.height = Math.floor(viewH * dpr);
+                fwCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+            window.addEventListener('resize', resizeCanvases);
+            resizeCanvases();
+
+            /* =========================================================
+             * 3. STARRY BACKGROUND PARTICLES
+             * ========================================================= */
+            const stars = [];
+            const starCount = Math.min(95, Math.floor((viewW * viewH) / 11000) + 45);
+            for (let i = 0; i < starCount; i++) {
+                stars.push({
+                    x: Math.random() * viewW,
+                    y: Math.random() * viewH,
+                    r: Math.random() * 1.8 + 0.5,
+                    alpha: Math.random(),
+                    speed: Math.random() * 0.015 + 0.005,
+                    dir: Math.random() < 0.5 ? 1 : -1
+                });
+            }
+
+            function drawStars() {
+                bgCtx.clearRect(0, 0, viewW, viewH);
+                for (let i = 0; i < stars.length; i++) {
+                    const s = stars[i];
+                    s.alpha += s.speed * s.dir;
+                    if (s.alpha >= 1) { s.alpha = 1; s.dir = -1; }
+                    if (s.alpha <= 0.15) { s.alpha = 0.15; s.dir = 1; }
+                    bgCtx.fillStyle = `rgba(255, 240, 250, ${s.alpha.toFixed(2)})`;
+                    bgCtx.beginPath();
+                    bgCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                    bgCtx.fill();
+                }
+            }
+
+            /* =========================================================
+             * 4. HIGH-PERFORMANCE FIREWORKS & CONFETTI ENGINE
+             * ========================================================= */
+            const MAX_SPARKS = 520;
+            const MAX_CONFETTI = 170;
+            const colors = ['#fbbf24', '#ff2a78', '#ff4d4d', '#00f2fe', '#c084fc', '#34d399', '#fde047', '#ffffff'];
+
+            const rockets = [];
+            const sparks = [];
+            const confetti = [];
+
+            let isCelebrating = false;
+            let finaleInterval = null;
+            let autoSalvoCounter = 0;
+
+            function flashAndShake(intensity = 1) {
+                if (!isCelebrating) return;
+                document.body.classList.remove('screen-shake');
+                void document.body.offsetWidth;
+                document.body.classList.add('screen-shake');
+                flashOverlay.style.opacity = String(Math.min(0.45, 0.2 * intensity));
+                setTimeout(() => { flashOverlay.style.opacity = '0'; }, 120);
+            }
+
+            function spawnRocket(targetX, targetY, forcedShape = null) {
+                rockets.push({
+                    x: targetX !== undefined ? targetX : Math.random() * viewW * 0.84 + viewW * 0.08,
+                    y: viewH + 10,
+                    targetY: targetY !== undefined ? targetY : Math.random() * (viewH * 0.44) + 55,
+                    speed: Math.random() * 4.5 + 8.5,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    forcedShape,
+                    trail: []
+                });
+                playWhoosh();
+            }
+
+            function spawnSpark(x, y, vx, vy, color, opts = {}) {
+                if (sparks.length >= MAX_SPARKS) return;
+                sparks.push({
+                    x, y, vx, vy, color,
+                    alpha: 1,
+                    size: opts.size || (Math.random() * 2.4 + 1.4),
+                    friction: opts.friction || 0.962,
+                    gravity: opts.gravity !== undefined ? opts.gravity : 0.075,
+                    decay: opts.decay || (Math.random() * 0.015 + 0.012),
+                    willow: Boolean(opts.willow),
+                    history: []
+                });
+            }
+
+            function explodeAt(x, y, forcedShape = null, forcedColor = null) {
+                const shapes = ['chrysanthemum', 'doubleRing', 'willow', 'heart'];
+                const shape = forcedShape || shapes[Math.floor(Math.random() * shapes.length)];
+                const c1 = forcedColor || colors[Math.floor(Math.random() * colors.length)];
+                const c2 = colors[Math.floor(Math.random() * colors.length)];
+
+                playBoom(shape === 'heart' || shape === 'doubleRing' ? 1.2 : 0.9);
+                if (shape === 'heart' || shape === 'doubleRing' || Math.random() < 0.3) {
+                    flashAndShake(shape === 'doubleRing' ? 1.15 : 0.85);
+                }
+
+                if (shape === 'heart') {
+                    const count = 48;
+                    for (let i = 0; i < count; i++) {
+                        const t = (i / count) * Math.PI * 2;
+                        const hx = 16 * Math.pow(Math.sin(t), 3);
+                        const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+                        const scale = 0.28 + Math.random() * 0.08;
+                        spawnSpark(x, y, hx * scale, hy * scale, '#ff2a78', {
+                            size: 2.8, gravity: 0.03, friction: 0.972, decay: 0.013
+                        });
+                    }
+                } else if (shape === 'doubleRing') {
+                    for (let i = 0; i < 24; i++) {
+                        const a = (i / 24) * Math.PI * 2;
+                        spawnSpark(x, y, Math.cos(a) * 2.8, Math.sin(a) * 2.8, '#ffffff', { size: 2.2 });
+                    }
+                    for (let i = 0; i < 42; i++) {
+                        const a = (i / 42) * Math.PI * 2;
+                        spawnSpark(x, y, Math.cos(a) * 5.8, Math.sin(a) * 5.8, c1, { size: 2.5, decay: 0.012 });
+                    }
+                } else if (shape === 'willow') {
+                    for (let i = 0; i < 40; i++) {
+                        const a = Math.random() * Math.PI * 2;
+                        const sp = Math.random() * 5.2 + 1.2;
+                        spawnSpark(x, y, Math.cos(a) * sp, Math.sin(a) * sp, '#fde047', {
+                            willow: true, gravity: 0.11, friction: 0.955, decay: 0.01, size: 2.0
+                        });
+                    }
+                } else {
+                    for (let i = 0; i < 50; i++) {
+                        const a = Math.random() * Math.PI * 2;
+                        const sp = Math.random() * 6.2 + 1.5;
+                        spawnSpark(x, y, Math.cos(a) * sp, Math.sin(a) * sp, Math.random() < 0.4 ? c2 : c1);
+                    }
+                }
+            }
+
+            function spawnConfettiBurst(amountPerSide = 28) {
+                for (let i = 0; i < amountPerSide; i++) {
+                    if (confetti.length >= MAX_CONFETTI) break;
+                    // Left Cannon
+                    confetti.push({
+                        x: 0,
+                        y: viewH * 0.85,
+                        vx: Math.random() * 11 + 4,
+                        vy: -(Math.random() * 14 + 8),
+                        w: Math.random() * 8 + 5,
+                        h: Math.random() * 5 + 3,
+                        color: colors[Math.floor(Math.random() * colors.length)],
+                        rot: Math.random() * 360,
+                        rotSpeed: (Math.random() - 0.5) * 12,
+                        wobble: Math.random() * 10
+                    });
+                    if (confetti.length >= MAX_CONFETTI) break;
+                    // Right Cannon
+                    confetti.push({
+                        x: viewW,
+                        y: viewH * 0.85,
+                        vx: -(Math.random() * 11 + 4),
+                        vy: -(Math.random() * 14 + 8),
+                        w: Math.random() * 8 + 5,
+                        h: Math.random() * 5 + 3,
+                        color: colors[Math.floor(Math.random() * colors.length)],
+                        rot: Math.random() * 360,
+                        rotSpeed: (Math.random() - 0.5) * 12,
+                        wobble: Math.random() * 10
+                    });
+                }
+            }
+
+            function launchSalvo(count = 3, shape = null) {
+                for (let i = 0; i < count; i++) {
+                    setTimeout(() => spawnRocket(undefined, undefined, shape), i * 160);
+                }
+            }
+
+            function triggerGrandFinale(durationMs = 6000) {
+                if (finaleInterval) clearInterval(finaleInterval);
+                spawnConfettiBurst(35);
+                launchSalvo(3);
+                let elapsed = 0;
+                finaleInterval = setInterval(() => {
+                    elapsed += 320;
+                    spawnRocket();
+                    if (Math.random() < 0.65) spawnRocket();
+                    if (elapsed % 960 === 0) spawnConfettiBurst(16);
+                    if (elapsed >= durationMs) {
+                        clearInterval(finaleInterval);
+                        finaleInterval = null;
+                        launchSalvo(2, 'heart');
+                    }
+                }, 320);
+            }
+
+            /* Main 60fps Loop */
+            function loop() {
+                drawStars();
+
+                // Fade trail cleanly
+                fwCtx.globalCompositeOperation = 'destination-out';
+                fwCtx.fillStyle = 'rgba(0, 0, 0, 0.22)';
+                fwCtx.fillRect(0, 0, viewW, viewH);
+                fwCtx.globalCompositeOperation = 'lighter';
+
+                if (isCelebrating) {
+                    autoSalvoCounter++;
+                    if (autoSalvoCounter >= 46) {
+                        autoSalvoCounter = 0;
+                        spawnRocket();
+                        if (Math.random() < 0.55) {
+                            setTimeout(() => spawnRocket(), 180);
+                        }
+                    }
+                    if (Math.random() < 0.14 && confetti.length < MAX_CONFETTI) {
+                        confetti.push({
+                            x: Math.random() * viewW,
+                            y: -10,
+                            vx: (Math.random() - 0.5) * 2,
+                            vy: Math.random() * 2 + 1.4,
+                            w: Math.random() * 7 + 4,
+                            h: Math.random() * 4 + 3,
+                            color: colors[Math.floor(Math.random() * colors.length)],
+                            rot: Math.random() * 360,
+                            rotSpeed: (Math.random() - 0.5) * 10,
+                            wobble: Math.random() * 10
+                        });
+                    }
+                }
+
+                // Update & Draw Rockets
+                for (let i = rockets.length - 1; i >= 0; i--) {
+                    const r = rockets[i];
+                    r.trail.push({ x: r.x, y: r.y });
+                    if (r.trail.length > 7) r.trail.shift();
+                    r.y -= r.speed;
+
+                    for (let j = 0; j < r.trail.length; j++) {
+                        const t = r.trail[j];
+                        fwCtx.fillStyle = r.color;
+                        fwCtx.globalAlpha = (j / r.trail.length) * 0.55;
+                        fwCtx.beginPath();
+                        fwCtx.arc(t.x, t.y, 1.5 + j * 0.25, 0, Math.PI * 2);
+                        fwCtx.fill();
+                    }
+                    fwCtx.globalAlpha = 1;
+                    fwCtx.fillStyle = '#ffffff';
+                    fwCtx.beginPath();
+                    fwCtx.arc(r.x, r.y, 3, 0, Math.PI * 2);
+                    fwCtx.fill();
+
+                    if (r.y <= r.targetY) {
+                        explodeAt(r.x, r.y, r.forcedShape, r.color);
+                        rockets.splice(i, 1);
+                    }
+                }
+
+                // Update & Draw Sparks
+                for (let i = sparks.length - 1; i >= 0; i--) {
+                    const s = sparks[i];
+                    if (s.willow) {
+                        s.history.push({ x: s.x, y: s.y });
+                        if (s.history.length > 5) s.history.shift();
+                    }
+                    s.vx *= s.friction;
+                    s.vy *= s.friction;
+                    s.vy += s.gravity;
+                    s.x += s.vx;
+                    s.y += s.vy;
+                    s.alpha -= s.decay;
+
+                    if (s.alpha <= 0) {
+                        sparks.splice(i, 1);
+                        continue;
+                    }
+
+                    fwCtx.globalAlpha = s.alpha;
+                    if (s.willow && s.history.length > 1) {
+                        fwCtx.strokeStyle = s.color;
+                        fwCtx.lineWidth = s.size * 0.7;
+                        fwCtx.beginPath();
+                        fwCtx.moveTo(s.history[0].x, s.history[0].y);
+                        for (let h = 1; h < s.history.length; h++) {
+                            fwCtx.lineTo(s.history[h].x, s.history[h].y);
+                        }
+                        fwCtx.stroke();
+                    }
+                    fwCtx.fillStyle = s.color;
+                    fwCtx.beginPath();
+                    fwCtx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+                    fwCtx.fill();
+                }
+
+                // Draw Confetti
+                fwCtx.globalCompositeOperation = 'source-over';
+                fwCtx.globalAlpha = 1;
+                for (let i = confetti.length - 1; i >= 0; i--) {
+                    const c = confetti[i];
+                    c.vx *= 0.985;
+                    c.vy = c.vy * 0.985 + 0.13;
+                    c.x += c.vx + Math.sin(c.wobble) * 0.7;
+                    c.y += c.vy;
+                    c.wobble += 0.1;
+                    c.rot += c.rotSpeed;
+                    if (c.y > viewH + 20) {
+                        confetti.splice(i, 1);
+                        continue;
+                    }
+                    fwCtx.save();
+                    fwCtx.translate(c.x, c.y);
+                    fwCtx.rotate((c.rot * Math.PI) / 180);
+                    fwCtx.fillStyle = c.color;
+                    fwCtx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+                    fwCtx.restore();
+                }
+
+                requestAnimationFrame(loop);
+            }
+            requestAnimationFrame(loop);
+
+            /* =========================================================
+             * 5. LOGIN SCREEN LOGIC
+             * ========================================================= */
+            const loginForm = document.getElementById('login-form');
+            const loginScreen = document.getElementById('login-screen');
+            const loginCard = document.getElementById('login-card');
+            const celebrationScreen = document.getElementById('celebration-screen');
+            const usernameInput = document.getElementById('username');
+            const passwordInput = document.getElementById('password');
+            const errorBox = document.getElementById('error-box');
+            const togglePasswordBtn = document.getElementById('toggle-password');
+            const eyeOpen = document.getElementById('eye-open');
+            const eyeClosed = document.getElementById('eye-closed');
+
+            togglePasswordBtn.addEventListener('click', () => {
+                const isPwd = passwordInput.type === 'password';
+                passwordInput.type = isPwd ? 'text' : 'password';
+                eyeOpen.classList.toggle('hidden', isPwd);
+                eyeClosed.classList.toggle('hidden', !isPwd);
+            });
+
+            function revealMessageLines() {
+                const lines = document.querySelectorAll('.msg-line');
+                lines.forEach((line, idx) => {
+                    setTimeout(() => {
+                        line.classList.add('visible');
+                    }, 220 + idx * 240);
+                });
+            }
+
+            loginForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const user = usernameInput.value.trim();
+                const pass = passwordInput.value.trim();
+
+                if (user === 'قلب حمودي' && pass === '26082006') {
+                    errorBox.classList.add('hidden');
+                    unlockAudio();
+                    isCelebrating = true;
+
+                    // Immediate celebration burst
+                    spawnConfettiBurst(40);
+                    launchSalvo(3);
+
+                    loginScreen.style.opacity = '0';
+                    loginScreen.style.transform = 'scale(1.06)';
+                    setTimeout(() => {
+                        loginScreen.classList.add('hidden');
+                        celebrationScreen.classList.remove('hidden');
+                        requestAnimationFrame(() => {
+                            celebrationScreen.classList.remove('opacity-0');
+                        });
+                        revealMessageLines();
+                        triggerGrandFinale(3800);
+                    }, 550);
+                } else {
+                    errorBox.classList.remove('hidden');
+                    loginCard.classList.remove('animate-shake');
+                    void loginCard.offsetWidth;
+                    loginCard.classList.add('animate-shake');
+                }
+            });
+
+            /* =========================================================
+             * 6. CELEBRATION INTERACTIONS
+             * ========================================================= */
+            document.addEventListener('click', (e) => {
+                if (!isCelebrating) return;
+                if (e.target.closest('button')) return;
+                unlockAudio();
+                explodeAt(e.clientX, e.clientY);
+                setTimeout(() => explodeAt(e.clientX - 65, e.clientY - 40), 110);
+                setTimeout(() => explodeAt(e.clientX + 65, e.clientY - 30), 220);
+            });
+
+            document.getElementById('btn-grand-finale').addEventListener('click', () => {
+                unlockAudio();
+                triggerGrandFinale(6000);
+            });
+
+            document.getElementById('btn-salvo').addEventListener('click', () => {
+                unlockAudio();
+                launchSalvo(4);
+                spawnConfettiBurst(20);
+            });
+
+            document.getElementById('btn-sound-toggle').addEventListener('click', () => {
+                unlockAudio();
+                soundEnabled = !soundEnabled;
+                soundIcon.textContent = soundEnabled ? '🔊' : '🔇';
+                soundText.textContent = soundEnabled ? 'كتم الصوت' : 'تشغيل الصوت';
+            });
+
+            // "بحبك يا حمودي ❤️" button
+            const loveToast = document.getElementById('love-toast');
+            let toastTimeout = null;
+
+            document.getElementById('btn-love-hamoudi').addEventListener('click', () => {
+                unlockAudio();
+                launchSalvo(4, 'heart');
+                spawnConfettiBurst(35);
+
+                const emojis = ['❤️', '♥️', '💖', '🥹', '✨', '🫂', '💗'];
+                for (let i = 0; i < 36; i++) {
+                    const el = document.createElement('span');
+                    el.className = 'burst-heart';
+                    el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                    el.style.left = `${Math.random() * 90 + 5}vw`;
+                    el.style.top = `${Math.random() * 35 + 58}vh`;
+                    el.style.fontSize = `${Math.random() * 24 + 18}px`;
+                    el.style.setProperty('--tx', `${(Math.random() - 0.5) * 220}px`);
+                    el.style.setProperty('--ty', `-${Math.random() * 380 + 220}px`);
+                    el.style.setProperty('--rot', `${(Math.random() - 0.5) * 65}deg`);
+                    el.style.setProperty('--dur', `${Math.random() * 1.2 + 1.5}s`);
+                    document.body.appendChild(el);
+                    setTimeout(() => el.remove(), 2900);
+                }
+
+                loveToast.classList.remove('opacity-0', 'translate-y-10');
+                if (toastTimeout) clearTimeout(toastTimeout);
+                toastTimeout = setTimeout(() => {
+                    loveToast.classList.add('opacity-0', 'translate-y-10');
+                }, 4200);
+            });
+        });
+    </script>
+</body>
+</html>
